@@ -22,7 +22,7 @@ namespace Basis.IK
         public NativeArray<BasisBoneHandle> chainHeadToSpine;
         public NativeArray<BasisSpineRestFrame> chainSpineRestFrames;
         public RalivIKSpine.SpineData SpineData;
-        public int chainChestIdx;
+        public int chainChestIdx, chainTorsoTopIdx;
         public Vector3 targetPositionHead, targetPositionHips;
         public Quaternion targetRotationHead, targetRotationHips, targetRotationChest;
         public Vector3 targetPositionChest, targetPositionChestRaw, playerUp, targetPositionLeftHand;
@@ -58,12 +58,13 @@ namespace Basis.IK
         public float restChordHeadHips, restChordHeadLumbar, restChordHeadUpper, restReachHeadLumbar;
         public Quaternion chestTrackedRot, chestRestFromHead;
         public bool spineAnatomicalRom;
+        // Without a hips tracker: how much the chest/spine take on the head's pitch/roll as shape. 1 = the full blend the
+        // spine solver uses with trackers (head pitch bows the chest out several cm), 0 = the spine only bends to reach the head.
+        public const float SpineHeadFollow = 0.3f;
         public bool shoulderSolveEnabled, shoulderShrugEnabled;
         public float shoulderElevationFactor, shoulderProtractionFactor, shoulderMaxDeg, shoulderTrackerBlendTime, lowerArmTwistFraction, upperArmTwistFraction;
-        public bool protectElbow, collideTrackedElbow, armJointLimits;
-        public float armReachSoftness, armSwivelSmoothTime, armSwivelMaxRateDeg, armSwivelSwitchDwell, armPriorWeight, armPreviousWeight;
-        public float forearmPronationMaxDeg, forearmSupinationMaxDeg, humeralInternalMaxDeg, humeralExternalMaxDeg, wristFlexionMaxDeg;
-        public float wristExtensionMaxDeg, wristRadialMaxDeg, wristUlnarMaxDeg;
+        public bool protectElbow, collideTrackedElbow;
+        public float armSwivelSmoothTime, armSwivelMaxRateDeg;
         public bool legSwivelSmoothing, kneeFootPoleHold, kneeFootPoleConditioning;
         public float trackedKneeSwivelMinCutoffHz, trackedKneeSwivelBeta, trackedKneeSwivelDerivCutoffHz;
         public bool collisionsEnabled;
@@ -239,10 +240,12 @@ namespace Basis.IK
             }
             if (Mathf.Abs(kt - 1f) >= 1e-6f)
             {
-                tposeHeadToNeckLocal *= kt;
-                tposeLengthNeckToHips *= kt;
-                minHeadSpineHeight *= kt;
-                RescaleRalivSpineIK(kt);
+                RescaleRalivSpineSegments(kt, chainTorsoTopIdx);
+                float chain = RalivRestChainLength();
+                if (chain > 0f)
+                {
+                    minHeadSpineHeight = chain;
+                }
             }
             tposeArmFitScale = armScale;
             tposeTorsoFitScale = torsoScale;

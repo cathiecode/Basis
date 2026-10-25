@@ -664,7 +664,6 @@ namespace Basis.BasisUI
         // Every gizmo defaults off so the derived render gate stays off until the user
         // opts in to a specific gizmo. Keys bumped (_v2) so installs that persisted the
         // old default-on values don't suddenly render gizmos once the master gate is gone.
-        public static BasisSettingsBinding<bool> GizmoSkeletonLines = new("gizmoskeletonlines_v2", new BasisPlatformDefault<bool>(false));
         public static BasisSettingsBinding<bool> GizmoCalibrationSpheres = new("gizmocalibrationspheres_v2", new BasisPlatformDefault<bool>(false));
         public static BasisSettingsBinding<bool> GizmoJiggleVisuals = new("gizmojigglevisuals_v2", new BasisPlatformDefault<bool>(false));
         /// <summary>
@@ -1211,13 +1210,6 @@ namespace Basis.BasisUI
 
         // ---------------- NETWORKING ----------------
         public static BasisSettingsBinding<bool> AutoConnect = new("autoconnect", new BasisPlatformDefault<bool>(false));
-
-        // Remote-player jitter buffer target depth (packets to stay behind by).
-        // Higher = smoother under network jitter, more latency. Default 2 (~100ms at 50ms sync).
-        // Only takes effect when NetworkJitterBufferOverride is on — otherwise the default
-        // adaptive depth (2/3/4) is used.
-        public static BasisSettingsBinding<bool> NetworkJitterBufferOverride = new("networkjitterbufferoverride", new BasisPlatformDefault<bool>(false));
-        public static BasisSettingsBinding<float> NetworkJitterBufferDepth = new("networkjitterbufferdepth", new BasisPlatformDefault<float>(2f));
 
         // ---------------- DEVICE SWAP MODE ----------------
         /// <summary>
@@ -1821,16 +1813,6 @@ namespace Basis.BasisUI
         public static BasisSettingsBinding<float> RAReflectionsMixLevel = new("ra_reflectionsmixlevel", new BasisPlatformDefault<float>(0.1f));
         public static BasisSettingsBinding<bool> RAApplyHRTFToReflections = new("ra_applyhrtftoreflections", new BasisPlatformDefault<bool>(false));
 
-        // Voice jitter buffer depth (in 20ms Opus frames). Lower = less latency,
-        // higher = more resilience to network jitter / packet loss before underrun.
-        public static BasisSettingsBinding<float> RAJitterBufferDepth = new("ra_jitterbufferdepth", new BasisPlatformDefault<float>(1f));
-
-        // Multiplier on the AudioClip pool's clip duration. Sits between the
-        // decoded PCM queue and Unity's AudioSource as a secondary playback
-        // buffer. Lower = less latency, higher = more headroom against
-        // mid-callback decoded-queue stalls.
-        public static BasisSettingsBinding<float> RAClipBufferScalar = new("ra_clipbufferscalar", new BasisPlatformDefault<float>(2f));
-
         // ---------------- CALIBRATION SPHERE SCALE (per bone) ----------------
         public static BasisSettingsBinding<float> CalibSphereScaleHips = new("calibspherescalehips", new BasisPlatformDefault<float>(1f));
         public static BasisSettingsBinding<float> CalibSphereScaleChest = new("calibspherescalechest", new BasisPlatformDefault<float>(1f));
@@ -1874,21 +1856,8 @@ namespace Basis.BasisUI
         // Clamp on the scapulohumeral girdle swing.
         public static BasisSettingsBinding<float> FBIKShoulderMaxDeg = new("fbikshouldermaxdeg_v2", new BasisPlatformDefault<float>(30f));
         public static BasisSettingsBinding<float> FBIKShoulderTrackerBlend = new("fbikshouldertrackerblend", new BasisPlatformDefault<float>(0.25f));
-        public static BasisSettingsBinding<bool> FBIKArmJointLimits = new("fbikarmjointlimits", new BasisPlatformDefault<bool>(true));
-        public static BasisSettingsBinding<float> FBIKArmReachSoftness = new("fbikarmreachsoftness", new BasisPlatformDefault<float>(0.02f));
         public static BasisSettingsBinding<float> FBIKArmSwivelSmoothTime = new("fbikarmswivelsmoothtime", new BasisPlatformDefault<float>(0.08f));
         public static BasisSettingsBinding<float> FBIKArmSwivelMaxRate = new("fbikarmswivelmaxrate", new BasisPlatformDefault<float>(720f));
-        public static BasisSettingsBinding<float> FBIKArmSwivelSwitchDwell = new("fbikarmswivelswitchdwell", new BasisPlatformDefault<float>(0.2f));
-        public static BasisSettingsBinding<float> FBIKArmPriorWeight = new("fbikarmpriorweight", new BasisPlatformDefault<float>(0.5f));
-        public static BasisSettingsBinding<float> FBIKArmPreviousWeight = new("fbikarmpreviousweight", new BasisPlatformDefault<float>(0.25f));
-        public static BasisSettingsBinding<float> FBIKForearmPronationMax = new("fbikforearmpronationmax", new BasisPlatformDefault<float>(90f));
-        public static BasisSettingsBinding<float> FBIKForearmSupinationMax = new("fbikforearmsupinationmax", new BasisPlatformDefault<float>(90f));
-        public static BasisSettingsBinding<float> FBIKHumeralInternalMax = new("fbikhumeralinternalmax", new BasisPlatformDefault<float>(70f));
-        public static BasisSettingsBinding<float> FBIKHumeralExternalMax = new("fbikhumeralexternalmax", new BasisPlatformDefault<float>(90f));
-        public static BasisSettingsBinding<float> FBIKWristFlexionMax = new("fbikwristflexionmax", new BasisPlatformDefault<float>(80f));
-        public static BasisSettingsBinding<float> FBIKWristExtensionMax = new("fbikwristextensionmax", new BasisPlatformDefault<float>(70f));
-        public static BasisSettingsBinding<float> FBIKWristRadialMax = new("fbikwristradialmax", new BasisPlatformDefault<float>(20f));
-        public static BasisSettingsBinding<float> FBIKWristUlnarMax = new("fbikwristulnarmax", new BasisPlatformDefault<float>(30f));
         // Butterfly knees: with foot trackers (no knee tracker), tilting the feet outward and pulling them in lets
         // the knees fall open -- both laying on your back and sitting upright (cross-legged). MaxOpenDeg clamps the
         // splay to the hip's natural abduction.
@@ -1910,9 +1879,8 @@ namespace Basis.BasisUI
         // head->neck lever to the head (BasisNeckCueCore -- the virtual spine's neck bone). Swinging that lever
         // by the WHOLE gaze assumes a nod pivots at the neck bone; cervical extension is short and a look-up is
         // mostly thoracic arching, so the skull barely slides back and the estimated neck walks forward and up
-        // instead, and the chest chord strung under it follows. Removing 0.65 leaves a 0.35 carry, matching
-        // DesktopHeadSwingBackward -- the same physiology measured from the eye end. 0 = the old rigid
-        // re-attachment (a true off switch). Look-down and pure yaw are untouched at any value.
+        // instead, and the chest chord strung under it follows. Removing 0.65 leaves a 0.35 carry.
+        // 0 = the old rigid re-attachment (a true off switch). Look-down and pure yaw are untouched at any value.
         public static BasisSettingsBinding<float> FBIKNeckExtensionDamp = new("fbikneckextensiondamp", new BasisPlatformDefault<float>(0.65f));
         // Flexion is the look-DOWN half of the same lever. It was undamped, which left the neck estimate --
         // and through it the pelvis -- rising 5 cm on a steep look down with the feet planted.
@@ -1947,22 +1915,19 @@ namespace Basis.BasisUI
         // in a Burst job overlapping Simulate, instead of evaluating the Animator on the main thread.
         // Only engages on avatars wearing the stock controller; custom animators keep the Animator path.
         public static BasisSettingsBinding<bool> FBIKJobLocomotion = new("fbikjoblocomotion", new BasisPlatformDefault<bool>(true));
-        public static BasisSettingsBinding<float> FBIKBodyFitMaxDeviation = new("fbikbodyfitmaxdeviation", new BasisPlatformDefault<float>(Basis.IK.BasisBodyFitCore.DefaultMaxDeviation));
+        public static BasisSettingsBinding<float> FBIKBodyFitMaxDeviation = new("fbikbodyfitmaxdeviation_v3", new BasisPlatformDefault<float>(Basis.IK.BasisBodyFitCore.DefaultMaxDeviation));
 
         // Arm vs height ratio (arm-distance IK mode): when enabled, the player's arm span is
         // derived from eye height * ratio instead of the T-pose measurement, so reach can be
-        // dialed in per avatar (fixes "stubby arms"). Ratio is arm span / eye height (~1.0).
+        // dialed in per avatar (fixes "stubby arms"). Ratio is wrist-to-wrist span / eye height (~0.92).
         public static BasisSettingsBinding<bool> FBIKArmHeightRatioEnabled = new("fbikarmheightratioenabled", new BasisPlatformDefault<bool>(false));
-        public static BasisSettingsBinding<float> FBIKArmHeightRatio = new("fbikarmheightratio", new BasisPlatformDefault<float>(1.05f));
+        public static BasisSettingsBinding<float> FBIKArmHeightRatio = new("fbikarmheightratio_v2", new BasisPlatformDefault<float>(BasisCalibrationMath.SpanToHeightRatio / BasisCalibrationMath.EyeToHeightRatio));
 
         // Desktop only. The head pitches about the base of the neck, so looking down carries the eye FORWARD --
         // the swing an HMD makes for free, which desktop used to pin away. Strength 1 = the avatar's own
         // neck->eye geometry; lower it if the camera travel feels like too much.
         public static BasisSettingsBinding<bool> DesktopHeadSwingEnabled = new("desktopheadswingenabled", new BasisPlatformDefault<bool>(true));
         public static BasisSettingsBinding<float> DesktopHeadSwingStrength = new("desktopheadswingstrength", new BasisPlatformDefault<float>(1f));
-        // Looking up is not the mirror of looking down: the thoracic spine takes most of it, so the skull does
-        // not slide back over the shoulders anything like as far as the raw neck geometry claims.
-        public static BasisSettingsBinding<float> DesktopHeadSwingBackward = new("desktopheadswingbackward", new BasisPlatformDefault<float>(0.35f));
 
         // ---------------- VIRTUAL SPINE (no torso tracker) ----------------
         // Per-axis cascade fractions of head-relative pitch/roll that the synthesized chest and
@@ -1998,8 +1963,8 @@ namespace Basis.BasisUI
         // sideways as "the hips jut out left and right", forward/back as a pelvis that wanders on a glance.
         //
         // This removes both halves, and it must remove both halves of each: the PITCH swing is modelled
-        // (DesktopHeadSwingBackward supplies the look-up share, so the VR and desktop halves of that model
-        // cannot drift apart), while the YAW arc is cancelled exactly -- the reference is carried back onto
+        // (BasisDesktopEye.HeadSwingBackward supplies the desktop look-up share), while the YAW arc is cancelled
+        // exactly -- the reference is carried back onto
         // the neck, the pivot the head actually turns about, and the pelvis's own anchor arm is re-measured
         // from that same pivot so the two cancel algebraically at any yaw. Both ends move together on this
         // one number, which is why it is one number. 1 = leash only real travel; 0 = the old behaviour.
@@ -2037,23 +2002,14 @@ namespace Basis.BasisUI
         // The two knobs above are consulted ONLY when this is off.
         public static BasisSettingsBinding<bool> VSpinePostureModel = new("vspineposturemodel", new BasisPlatformDefault<bool>(true));
 
-        // Torso yaw "play": degrees the head can turn before the synthesized chest/spine/hips begin
-        // following. The torso holds inside this cone, catches up once the head leaves it, then the
-        // cone re-centers when the head stops. 0 = follow immediately (legacy behavior).
+        // Torso yaw "play": degrees the head can turn freely before it starts dragging the synthesized
+        // chest/spine/hips along with it. Past this, the torso stays exactly this far behind the head.
+        // Applies to desktop and VR alike. 0 = torso follows the head immediately.
         public static BasisSettingsBinding<float> VSpineTorsoYawDeadzoneDeg = new("vspinetorsoyawdeadzonedeg", new BasisPlatformDefault<float>(45f));
 
-        // How quickly the torso eases into/out of following once it leaves the deadzone cone (slerp
-        // dt scaling, like the rotation speeds). Lower = softer blend, higher = snappier.
+        // How quickly the torso eases back to face the head while locomoting (slerp dt scaling, like
+        // the rotation speeds). Lower = softer, higher = snappier.
         public static BasisSettingsBinding<float> VSpineTorsoYawBlendSpeed = new("vspinetorsoyawblendspeed", new BasisPlatformDefault<float>(8f));
-
-        // Off forces the yaw deadzone to 0 in VR (torso follows immediately); on uses the configured
-        // VSpineTorsoYawDeadzoneDeg cone in VR too. Desktop always uses the configured value.
-        // ⚠ Left OFF: turning this on in VR was speculative and never headset-verified. With a deadzone the
-        // torso stops following the head, so every degree inside it is charged to the neck -- reported as the
-        // neck reading worse. The de-orbit fix it was premised on is real, but this is a FEEL change and needs
-        // its own A/B.
-        public static BasisSettingsBinding<bool> VSpineTorsoYawPlayInVR = new("vspinetorsoyawplayinvr", new BasisPlatformDefault<bool>(false));
-        public static BasisSettingsBinding<float> VSpineTorsoYawDeadzoneVRDeg = new("vspinetorsoyawdeadzonevrdeg", new BasisPlatformDefault<float>(30f));
 
 
         // ---------------- TRACKER PAIRING (virtual midpoint) ----------------
@@ -2495,7 +2451,6 @@ namespace Basis.BasisUI
             //UseRealtimeReflectionProbes.LoadBindingValue();
             //RealtimeReflectionProbeRate.LoadBindingValue();
             ShowGizmos.LoadBindingValue();
-            GizmoSkeletonLines.LoadBindingValue();
             GizmoCalibrationSpheres.LoadBindingValue();
             GizmoJiggleVisuals.LoadBindingValue();
             GizmoAvatarProxy.LoadBindingValue();
@@ -2680,8 +2635,6 @@ namespace Basis.BasisUI
 
             // Networking
             AutoConnect.LoadBindingValue();
-            NetworkJitterBufferOverride.LoadBindingValue();
-            NetworkJitterBufferDepth.LoadBindingValue();
 
             // Device Swap Mode
             SwapMode.LoadBindingValue();
@@ -2959,21 +2912,8 @@ namespace Basis.BasisUI
             FBIKTrackedKneeSwivelDerivCutoffHz.LoadBindingValue();
             FBIKShoulderMaxDeg.LoadBindingValue();
             FBIKShoulderTrackerBlend.LoadBindingValue();
-            FBIKArmJointLimits.LoadBindingValue();
-            FBIKArmReachSoftness.LoadBindingValue();
             FBIKArmSwivelSmoothTime.LoadBindingValue();
             FBIKArmSwivelMaxRate.LoadBindingValue();
-            FBIKArmSwivelSwitchDwell.LoadBindingValue();
-            FBIKArmPriorWeight.LoadBindingValue();
-            FBIKArmPreviousWeight.LoadBindingValue();
-            FBIKForearmPronationMax.LoadBindingValue();
-            FBIKForearmSupinationMax.LoadBindingValue();
-            FBIKHumeralInternalMax.LoadBindingValue();
-            FBIKHumeralExternalMax.LoadBindingValue();
-            FBIKWristFlexionMax.LoadBindingValue();
-            FBIKWristExtensionMax.LoadBindingValue();
-            FBIKWristRadialMax.LoadBindingValue();
-            FBIKWristUlnarMax.LoadBindingValue();
             FBIKSpineAnatomicalRom.LoadBindingValue();
             FBIKBodyFit.LoadBindingValue();
             FBIKJobLocomotion.LoadBindingValue();
@@ -2987,7 +2927,6 @@ namespace Basis.BasisUI
             FBIKArmHeightRatio.LoadBindingValue();
             DesktopHeadSwingEnabled.LoadBindingValue();
             DesktopHeadSwingStrength.LoadBindingValue();
-            DesktopHeadSwingBackward.LoadBindingValue();
             FBIKLegSwivelSmoothing.LoadBindingValue();
             FBIKTrackerBendNormal.LoadBindingValue();
             VSpineChestPitchFrac.LoadBindingValue();
@@ -3006,8 +2945,6 @@ namespace Basis.BasisUI
             VSpinePostureModel.LoadBindingValue();
             VSpineTorsoYawDeadzoneDeg.LoadBindingValue();
             VSpineTorsoYawBlendSpeed.LoadBindingValue();
-            VSpineTorsoYawPlayInVR.LoadBindingValue();
-            VSpineTorsoYawDeadzoneVRDeg.LoadBindingValue();
 
             // Tracker pairing
             TrackerLinkingAdvancedVisible.LoadBindingValue();
@@ -3077,8 +3014,6 @@ namespace Basis.BasisUI
             RAReflections.LoadBindingValue();
             RAReflectionsMixLevel.LoadBindingValue();
             RAApplyHRTFToReflections.LoadBindingValue();
-            RAJitterBufferDepth.LoadBindingValue();
-            RAClipBufferScalar.LoadBindingValue();
             RAVoiceToneShaping.LoadBindingValue();
 
             // UI Style Palette
@@ -3145,9 +3080,6 @@ namespace Basis.BasisUI
             AdoptKnownDefault(FBIKShoulderElevation, 0.4f);
             AdoptKnownDefault(FBIKShoulderProtraction, 0.3f);
             AdoptKnownDefault(FBIKShoulderMaxDeg, 25f);
-            AdoptKnownDefault(FBIKArmReachSoftness, 0.06f, 0.04f);
-            AdoptKnownDefault(FBIKArmPriorWeight, 1f);
-            AdoptKnownDefault(FBIKForearmPronationMax, 95f);
             BasisSettingsSystem.SaveBool(ArmDefaultsAdoptedKey, true);
         }
         static void AdoptKnownDefault(BasisSettingsBinding<float> binding, params float[] superseded)

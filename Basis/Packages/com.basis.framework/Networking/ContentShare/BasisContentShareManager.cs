@@ -1,6 +1,7 @@
 using Unity.Scripting.LifecycleManagement;
 using Basis.BasisUI;
 using Basis.Network.Core;
+using Basis.Scripts.BasisSdk.Players;
 using Basis.Scripts.Device_Management;
 using Basis.Scripts.Device_Management.Devices;
 using Basis.Scripts.Drivers;
@@ -335,7 +336,7 @@ public static partial class BasisContentShareManager
                     Kind = ToShareableKind(msg.ContentType),
                     // From the sharer's client; the Library renders it as rich text.
                     Title = BasisContentShareText.Plain(shareDetail),
-                    SharerName = serverMsg.SharerDisplayName,
+                    SharerName = Sphere.CreatorSafeDisplayName,
                     Protected = serverMsg.SharerProtected,
                     Actions = RemoveActions(sphereId, Sphere),
                 });
@@ -351,6 +352,8 @@ public static partial class BasisContentShareManager
         if (BasisNetworkConnection.TryGetLocalPlayerID(out ushort localId) && localId == sharerId) return true;
         return !sharerProtected && !BasisNetworkModeration.GlobalContentRemovalLocked;
     }
+
+    public static bool IsLocalSharer(ushort localId, string localUuid, ushort sharerId, string sharerUuid) => localId == sharerId && string.Equals(localUuid, sharerUuid, StringComparison.Ordinal);
 
     private static List<BasisShareableAction> RemoveActions(string sphereId, BasisContentSphere sphere)
     {

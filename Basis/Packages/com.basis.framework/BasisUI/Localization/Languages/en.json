@@ -1619,6 +1619,162 @@
       "value": "Where the picture sits down the window when there are bars above and below, or which part of the shot is kept when it is cropped to fill. 50% is centred, 100% is the top."
     },
     {
+      "key": "camera.directToScreen.display",
+      "value": "Output Window"
+    },
+    {
+      "key": "camera.directToScreen.display.description",
+      "value": "Which window the feed goes to. The main window shows it in place of the headset mirror while you are in VR. Any other display opens its own window on that monitor, which works in VR and on desktop. A window opened on another monitor stays open (black) until Basis restarts."
+    },
+    {
+      "key": "camera.directToScreen.display.main",
+      "value": "Main Window"
+    },
+    {
+      "key": "camera.directToScreen.display.window",
+      "value": "Display {0}"
+    },
+    {
+      "key": "camera.directToScreen.presentingWindow",
+      "value": "Showing in its own window on display {0}."
+    },
+    {
+      "key": "camera.directToScreen.displayNotConnected",
+      "value": "Display {0} is not connected. Plug in another monitor or pick the main window."
+    },
+    {
+      "key": "camera.passes",
+      "value": "Render Passes"
+    },
+    {
+      "key": "camera.passes.output",
+      "value": "Output"
+    },
+    {
+      "key": "camera.passes.output.description",
+      "value": "What this camera shows and sends out: the picture, one render pass in its place, or a quad view of all of them. It applies to the viewfinder, Direct To Screen, the live output, recordings and photos."
+    },
+    {
+      "key": "camera.passes.output.picture",
+      "value": "Picture"
+    },
+    {
+      "key": "camera.passes.output.picture.tooltip",
+      "value": "The finished picture, exactly as the camera shoots it."
+    },
+    {
+      "key": "camera.passes.output.depth",
+      "value": "Depth"
+    },
+    {
+      "key": "camera.passes.output.depth.tooltip",
+      "value": "Distance from the lens: near is white, fading to black at the depth range. EXR photos keep the real distance in metres."
+    },
+    {
+      "key": "camera.passes.output.normals",
+      "value": "Normals"
+    },
+    {
+      "key": "camera.passes.output.normals.tooltip",
+      "value": "Which way each surface faces, as the camera sees it: red points right, green points up and blue faces the lens. EXR photos keep the raw -1 to 1 values."
+    },
+    {
+      "key": "camera.passes.output.mask",
+      "value": "Mask"
+    },
+    {
+      "key": "camera.passes.output.mask.tooltip",
+      "value": "Players and props in white on black, cut away wherever the world is in front of them. Use it as a matte to lift them out of the shot."
+    },
+    {
+      "key": "camera.passes.output.motion",
+      "value": "Motion"
+    },
+    {
+      "key": "camera.passes.output.motion.tooltip",
+      "value": "How each pixel moved since the last frame: the colour is the direction and its strength is the speed. EXR photos keep the movement in pixels."
+    },
+    {
+      "key": "camera.passes.output.quad",
+      "value": "Quad View"
+    },
+    {
+      "key": "camera.passes.output.quad.tooltip",
+      "value": "Picture, depth, normals and mask in one frame, a quarter each: picture top left, depth top right, normals bottom left, mask bottom right."
+    },
+    {
+      "key": "camera.passes.depthRange",
+      "value": "Depth Range"
+    },
+    {
+      "key": "camera.passes.depthRange.description",
+      "value": "How far away the depth pass reaches black. A shorter range spends more of the grey scale on what is close to the camera."
+    },
+    {
+      "key": "camera.passes.separate",
+      "value": "Separate Outputs"
+    },
+    {
+      "key": "camera.passes.separate.tooltip",
+      "value": "Also send each chosen pass on its own: its own Spout, Syphon or virtual camera feed (or web stream) beside the live output, and its own file beside every photo."
+    },
+    {
+      "key": "camera.passes.depth",
+      "value": "Depth"
+    },
+    {
+      "key": "camera.passes.depth.description",
+      "value": "Send the depth pass on its own."
+    },
+    {
+      "key": "camera.passes.normals",
+      "value": "Normals"
+    },
+    {
+      "key": "camera.passes.normals.description",
+      "value": "Send the normals pass on its own."
+    },
+    {
+      "key": "camera.passes.mask",
+      "value": "Mask"
+    },
+    {
+      "key": "camera.passes.mask.description",
+      "value": "Send the player and prop mask on its own."
+    },
+    {
+      "key": "camera.passes.motion",
+      "value": "Motion"
+    },
+    {
+      "key": "camera.passes.motion.description",
+      "value": "Send the motion pass on its own. It adds a motion vector pass to the camera's render."
+    },
+    {
+      "key": "camera.passes.status.none",
+      "value": "Choose at least one pass to send separately."
+    },
+    {
+      "key": "camera.passes.status.photos",
+      "value": "Every photo also saves {0} as separate files. Switch on Live Output to stream them as well."
+    },
+    {
+      "key": "camera.passes.status.line",
+      "value": "{0}: {1}"
+    },
+    {
+      "key": "camera.passes.status.failed",
+      "value": "{0} could not start: {1}"
+    },
+    {
+      "key": "camera.passes.status.starting",
+      "value": "{0}: starting"
+    },
+    {
+      "key": "camera.passes.unavailable",
+      "value": "Render passes are unavailable: their shaders are missing from this build."
+    },
+    {
       "key": "camera.streamResolution",
       "value": "Stream Resolution"
     },
@@ -2523,10 +2679,6 @@
       "value": "Show debug visual markers in the world for diagnostics."
     },
     {
-      "key": "settings.developer.skeletonLines.tooltip",
-      "value": "Draw lines along avatar bones to visualize the skeleton."
-    },
-    {
       "key": "settings.developer.calibrationSpheres.tooltip",
       "value": "Show spheres marking body calibration points."
     },
@@ -2627,14 +2779,6 @@
       "value": "Render gizmos for every camera, so photos, streams and mirrors show them too. Off by default, gizmos sit on the layer the handheld camera culls, so only your own view shows them."
     },
     {
-      "key": "settings.general.networking.jitterBufferOverride.tooltip",
-      "value": "Manually set the network jitter buffer instead of automatic."
-    },
-    {
-      "key": "settings.general.networking.jitterBuffer.tooltip",
-      "value": "How many packets to buffer to smooth out network jitter."
-    },
-    {
       "key": "settings.developer.voiceRange.enable.tooltip",
       "value": "Show a visual indicator of your voice broadcast range."
     },
@@ -2699,10 +2843,6 @@
       "value": "On: remote players using face tracking stop audio lip sync (visemes), so only their tracked mouth shows. Off: both combined."
     },
     {
-      "key": "settings.developer.audioDebug.enable.tooltip",
-      "value": "Show debugging information about remote players' audio."
-    },
-    {
       "key": "settings.developer.audioDebug.source.tooltip",
       "value": "Show details about each remote player's audio source."
     },
@@ -2725,10 +2865,6 @@
     {
       "key": "settings.developer.audioDebug.viseme.tooltip",
       "value": "Show viseme and mouth-shape data driven by remote audio."
-    },
-    {
-      "key": "settings.developer.avatarDataDebug.enable.tooltip",
-      "value": "Show debugging information about remote avatar data."
     },
     {
       "key": "settings.developer.avatarDataDebug.receive.tooltip",
@@ -3267,14 +3403,6 @@
       "value": "How much quieter players outside your hearing cone become."
     },
     {
-      "key": "settings.remoteAudio.bufferedFrames.tooltip",
-      "value": "Voice frames buffered before playback; higher resists network jitter but adds delay."
-    },
-    {
-      "key": "settings.remoteAudio.clipBuffer.tooltip",
-      "value": "Size of the per-player audio buffer; higher is smoother but adds latency."
-    },
-    {
       "key": "settings.general.limitAudio.tooltip",
       "value": "Cap how many remote players can play audio at once to save performance."
     },
@@ -3385,14 +3513,6 @@
     {
       "key": "settings.remoteAudio.transmissionSurfaces.tooltip",
       "value": "How many walls sound can pass through before being silenced."
-    },
-    {
-      "key": "settings.remoteAudio.limitLipSync.tooltip",
-      "value": "Cap how many players get neural lip sync to save performance."
-    },
-    {
-      "key": "settings.remoteAudio.lipSyncSlots.tooltip",
-      "value": "Maximum number of players whose mouths animate to their voice at once."
     },
     {
       "key": "ui.advanced.tooltip",
@@ -4383,10 +4503,6 @@
       "value": "Connected Trackers"
     },
     {
-      "key": "trackerLinking.connectorTrackers",
-      "value": "Show Connector Trackers"
-    },
-    {
       "key": "trackerLinking.connectorTrackers.description",
       "value": "Show the per-tracker linking and role-override list. Hide it once your trackers are paired and roled — the tab stays compact for routine use."
     },
@@ -4397,10 +4513,6 @@
     {
       "key": "trackerLinking.advanced.description",
       "value": "Show the fusion tuning sliders. Defaults work for typical hip-belt setups; only flip this on if you understand the tradeoffs."
-    },
-    {
-      "key": "trackerLinking.tuning.title",
-      "value": "Fusion Tuning"
     },
     {
       "key": "trackerLinking.tuning.description",
@@ -4787,6 +4899,10 @@
       "value": "You have been measuring shorter than the size on record for a while. If someone else used this headset, press Measure Me."
     },
     {
+      "key": "calibration.summary.floorLow",
+      "value": "Your VR floor looks about {0} too low. Basis corrected your size for it, but setting the floor in your VR software gives the best fit."
+    },
+    {
       "key": "calibration.avatarNudge",
       "value": "This Avatar's Size"
     },
@@ -4997,6 +5113,14 @@
     {
       "key": "network.avatarLocalOnly.body",
       "value": "This avatar is loaded from a file on your computer and isn't hosted anywhere the other players can reach, so nobody else on this server can download it. You will see it normally; everyone else will see a placeholder. Upload it and load it from a URL for other players to see it. Built-in avatars are unaffected — every client already has those."
+    },
+    {
+      "key": "network.legacyServer.title",
+      "value": "Server Out Of Date"
+    },
+    {
+      "key": "network.legacyServer.body",
+      "value": "This server is running an older version of Basis (network protocol v{0}). You joined in compatibility mode, which uses its older, less secure login. Ask the server owner to update."
     },
     {
       "key": "menu.servers.list.default",
@@ -5928,7 +6052,7 @@
     },
     {
       "key": "menu.individualPlayer.audioDebug.description",
-      "value": "Live audio chain diagnostics. Toggle sections in Settings > Developer."
+      "value": "Live audio chain diagnostics."
     },
     {
       "key": "menu.individualPlayer.showAudioDebug",
@@ -5968,7 +6092,7 @@
     },
     {
       "key": "menu.individualPlayer.avatarDataDebug.description",
-      "value": "Live avatar network/interpolation diagnostics. Toggle sections in Settings > Developer."
+      "value": "Live avatar network/interpolation diagnostics."
     },
     {
       "key": "menu.individualPlayer.showAvatarDataDebug",
@@ -6193,6 +6317,30 @@
     {
       "key": "library.dialog.details.faceThePlayer",
       "value": "Face The Player"
+    },
+    {
+      "key": "library.dialog.details.section.authorship",
+      "value": "Author & License"
+    },
+    {
+      "key": "library.dialog.details.section.authorship.description",
+      "value": "Provided by the creator and not verified."
+    },
+    {
+      "key": "library.dialog.details.author",
+      "value": "Author"
+    },
+    {
+      "key": "library.dialog.details.contact",
+      "value": "Contact"
+    },
+    {
+      "key": "library.dialog.details.license",
+      "value": "License"
+    },
+    {
+      "key": "library.dialog.details.credits",
+      "value": "Credits"
     },
     {
       "key": "library.dialog.details.none",
@@ -6987,10 +7135,6 @@
       "value": "Graphics Settings"
     },
     {
-      "key": "settings.developer.title",
-      "value": "Developer & Debug"
-    },
-    {
       "key": "settings.developer.showFrameTimeMs",
       "value": "Show Frame Time (ms)"
     },
@@ -7023,6 +7167,10 @@
       "value": "Chat"
     },
     {
+      "key": "settings.tab.chatui",
+      "value": "Chat & UI"
+    },
+    {
       "key": "settings.tab.bodytracking",
       "value": "Body Tracking"
     },
@@ -7037,10 +7185,6 @@
     {
       "key": "settings.tab.downloadsurls",
       "value": "Downloads & URLs"
-    },
-    {
-      "key": "settings.tab.developer",
-      "value": "Developer"
     },
     {
       "key": "settings.tab.admin",
@@ -7345,22 +7489,6 @@
     {
       "key": "settings.general.networking.p2pAvatarRate.fpsWarning",
       "value": "Running at ~{0} FPS, below the selected {1} Hz. Avatar sync can't exceed your framerate - pick a rate near it."
-    },
-    {
-      "key": "settings.general.networking.jitterBufferOverride",
-      "value": "Override Buffer Depth"
-    },
-    {
-      "key": "settings.general.networking.jitterBufferOverride.description",
-      "value": "Manually set how many packets remote players stay behind by. Leave off for the default adaptive cushion."
-    },
-    {
-      "key": "settings.general.networking.jitterBuffer",
-      "value": "Buffer Depth (packets)"
-    },
-    {
-      "key": "settings.general.networking.jitterBuffer.description",
-      "value": "Packets to stay behind by. Higher absorbs more network jitter at the cost of latency. 2 is default; raise on flaky connections, lower on LAN."
     },
     {
       "key": "settings.general.networking.directConnections",
@@ -7867,6 +7995,18 @@
       "value": "Quality"
     },
     {
+      "key": "settings.graphics.group.display",
+      "value": "Display"
+    },
+    {
+      "key": "settings.graphics.group.foveated",
+      "value": "Foveated Rendering"
+    },
+    {
+      "key": "settings.graphics.group.avatars",
+      "value": "Avatars"
+    },
+    {
       "key": "settings.graphics.quality.description",
       "value": "Overall render quality and post-processing."
     },
@@ -8152,7 +8292,7 @@
     },
     {
       "key": "settings.graphics.memoryAllocation",
-      "value": "Memory Allocation"
+      "value": "Texture Memory Budget"
     },
     {
       "key": "settings.graphics.resolution",
@@ -8164,7 +8304,7 @@
     },
     {
       "key": "settings.graphics.overrides.title",
-      "value": "Overrides"
+      "value": "Effect Overrides"
     },
     {
       "key": "settings.graphics.mirrorQuality.title",
@@ -9771,10 +9911,6 @@
       "value": "Fine-tune rendering, LOD, and performance options."
     },
     {
-      "key": "settings.graphics.advanced.showAdvanced",
-      "value": "Advanced Settings"
-    },
-    {
       "key": "settings.graphics.renderScale",
       "value": "Render Scale"
     },
@@ -9784,7 +9920,7 @@
     },
     {
       "key": "settings.graphics.foveated",
-      "value": "Foveated Percentage"
+      "value": "Foveation Strength"
     },
     {
       "key": "settings.graphics.fov",
@@ -9800,7 +9936,7 @@
     },
     {
       "key": "settings.graphics.localHeadBlendShapes",
-      "value": "Head Gets BlendShapes"
+      "value": "First-Person Facial Expressions"
     },
     {
       "key": "settings.graphics.localHeadBlendShapes.description",
@@ -10095,14 +10231,6 @@
       "value": "Save the world name and the camera's position/rotation so the exact viewpoint can be reconstructed. Off by default."
     },
     {
-      "key": "settings.controls.gameplay.title",
-      "value": "Gameplay & Input"
-    },
-    {
-      "key": "settings.controls.gameplay.description",
-      "value": "General controls and comfort settings."
-    },
-    {
       "key": "settings.controls.dominantHand",
       "value": "Dominant Hand"
     },
@@ -10176,15 +10304,11 @@
     },
     {
       "key": "settings.controls.actionBindings.title",
-      "value": "Action Bindings ({0})"
+      "value": "Action Bindings"
     },
     {
       "key": "settings.controls.actionBindings.description",
       "value": "Choose an action to edit its bound roles."
-    },
-    {
-      "key": "settings.controller.selectAction.title",
-      "value": "Select Action For {0}"
     },
     {
       "key": "settings.avatarStats.deviceManagerUnavailable",
@@ -10357,6 +10481,38 @@
     {
       "key": "settings.controls.joystickBind.title",
       "value": "Slider on a Thumbstick"
+    },
+    {
+      "key": "settings.controls.general.title",
+      "value": "General"
+    },
+    {
+      "key": "settings.controls.general.description",
+      "value": "Hand preference and the basics for how you play."
+    },
+    {
+      "key": "settings.controls.turning.title",
+      "value": "Turning"
+    },
+    {
+      "key": "settings.controls.turning.description",
+      "value": "How the thumbstick turns you."
+    },
+    {
+      "key": "settings.controls.thumbsticks.title",
+      "value": "Thumbsticks"
+    },
+    {
+      "key": "settings.controls.thumbsticks.description",
+      "value": "Menu scrolling speed and stick deadzones."
+    },
+    {
+      "key": "settings.controls.keyboardBindings.title",
+      "value": "Keyboard Bindings"
+    },
+    {
+      "key": "settings.controls.keyboardBindings.description",
+      "value": "Click a key to change it, then press the new key. Press Escape to cancel."
     },
     {
       "key": "settings.controls.joystickBind.description",
@@ -11863,16 +12019,8 @@
       "value": "Transmission Type"
     },
     {
-      "key": "settings.remoteAudio.lipSync",
-      "value": "Lip Sync"
-    },
-    {
       "key": "settings.remoteAudio.lipSync.description",
       "value": "Controls how many players use neural lip sync (OpenLipSync).\nPlayers beyond this limit get no visemes until a slot frees up."
-    },
-    {
-      "key": "settings.remoteAudio.limitLipSync",
-      "value": "Limit OpenLipSync Slots"
     },
     {
       "key": "settings.developer.visualHelpers.title",
@@ -11959,10 +12107,6 @@
       "value": "Unavailable — Variable Rate Shading requires DirectX 12. Your current graphics API does not support it."
     },
     {
-      "key": "settings.graphics.vrs.title",
-      "value": "Variable Rate Shading"
-    },
-    {
       "key": "settings.graphics.vrs",
       "value": "Gaze Foveated Shading (VR)"
     },
@@ -11999,20 +12143,20 @@
       "value": "Gizmos"
     },
     {
-      "key": "settings.developer.group.gizmos",
-      "value": "Gizmos & Overlays"
+      "key": "trackerLinking.eyeFace",
+      "value": "Eye & Face"
     },
     {
-      "key": "settings.developer.group.tracking",
-      "value": "Tracking & Calibration"
+      "key": "trackerLinking.group.trackersDevices",
+      "value": "Trackers & Devices"
+    },
+    {
+      "key": "trackerLinking.group.calibrationDebug",
+      "value": "Calibration Debug"
     },
     {
       "key": "settings.developer.group.rendering",
       "value": "Rendering & Shaders"
-    },
-    {
-      "key": "settings.developer.group.network",
-      "value": "Network Tuning"
     },
     {
       "key": "settings.developer.group.logging",
@@ -12023,16 +12167,12 @@
       "value": "Package Tools"
     },
     {
-      "key": "settings.developer.group.remoteDebug",
-      "value": "Remote Player Debug"
-    },
-    {
       "key": "settings.developer.group.trackingDiagnostics",
       "value": "Tracking Diagnostics"
     },
     {
       "key": "settings.developer.group.systemInfo",
-      "value": "System Info & Statistics"
+      "value": "Loaded Avatar Statistics"
     },
     {
       "key": "settings.developer.gizmos.description",
@@ -12045,14 +12185,6 @@
     {
       "key": "settings.developer.showGizmos.description",
       "value": "Master switch for the gizmo system. When off, none of the gizmos below are drawn."
-    },
-    {
-      "key": "settings.developer.skeletonLines",
-      "value": "Skeleton Lines"
-    },
-    {
-      "key": "settings.developer.skeletonLines.description",
-      "value": "Draws colored lines connecting tracked bones to their parents — visualizes the skeleton chain."
     },
     {
       "key": "settings.developer.calibrationSpheres",
@@ -12195,19 +12327,19 @@
       "value": "Eye Tracking"
     },
     {
-      "key": "settings.developer.eyeTracking.preferOsc",
+      "key": "trackerLinking.eyeTracking.preferOsc",
       "value": "Prefer Face Tracking Gaze"
     },
     {
-      "key": "settings.developer.eyeTracking.preferOsc.tooltip",
+      "key": "trackerLinking.eyeTracking.preferOsc.tooltip",
       "value": "When both a headset's eye gaze and OSC face tracking are active, use the OSC face tracker for gaze. Turn off to prefer the headset's built-in eye gaze. Eyelid/blink always comes from face tracking."
     },
     {
-      "key": "settings.developer.eyeTracking.autoFoveation",
+      "key": "trackerLinking.eyeTracking.autoFoveation",
       "value": "Auto Gaze Foveation"
     },
     {
-      "key": "settings.developer.eyeTracking.autoFoveation.tooltip",
+      "key": "trackerLinking.eyeTracking.autoFoveation.tooltip",
       "value": "When an eye-tracking headset is detected, ask once to enable gaze-foveated Variable Rate Shading, then remember the choice per headset. Auto-disables when no eye-tracking headset is present (desktop, or a headset without eye tracking)."
     },
     {
@@ -12216,7 +12348,7 @@
     },
     {
       "key": "settings.eyeFoveation.prompt.body",
-      "value": "Your headset reports eye tracking. Enable gaze foveation (Variable Rate Shading) to render in full detail where you look and save GPU elsewhere? You can change this anytime in Settings → Developer → Eye Tracking."
+      "value": "Your headset reports eye tracking. Enable gaze foveation (Variable Rate Shading) to render in full detail where you look and save GPU elsewhere? You can change this anytime in Settings → Tracker Settings → Eye & Face."
     },
     {
       "key": "settings.eyeFoveation.prompt.enable",
@@ -12479,6 +12611,10 @@
       "value": "Spawn or load a prop/scene that contains a Basis Media Player."
     },
     {
+      "key": "mediaPlayer.selector",
+      "value": "Media Player"
+    },
+    {
       "key": "mediaPlayer.playback",
       "value": "Playback"
     },
@@ -12627,6 +12763,14 @@
       "value": "Drive your avatar's face, eyes, fingers and hands from a webcam (experimental)."
     },
     {
+      "key": "settings.mediapipe.section.headFace",
+      "value": "Head & Face"
+    },
+    {
+      "key": "settings.mediapipe.section.armsBody",
+      "value": "Arms & Body"
+    },
+    {
       "key": "settings.mediapipe.enableWebcamTracking",
       "value": "Enable Webcam Tracking"
     },
@@ -12659,11 +12803,11 @@
       "value": "Requested webcam frames per second."
     },
     {
-      "key": "settings.mediapipe.armElbowPoleExperimental",
-      "value": "Arm Elbow Pole (experimental)"
+      "key": "settings.mediapipe.armElbowPole",
+      "value": "Arm Elbow Pole"
     },
     {
-      "key": "settings.mediapipe.armElbowPoleExperimental.description",
+      "key": "settings.mediapipe.armElbowPole.description",
       "value": "Steer the elbow with a pose-driven pole. May interact with full-body tracker calibration; leave off unless arms are tracking well first."
     },
     {
@@ -12795,40 +12939,12 @@
       "value": "Fix the head tilt (ear-to-shoulder) direction."
     },
     {
-      "key": "settings.mediapipe.smoothing.description",
-      "value": "Higher = smoother but more latency."
-    },
-    {
-      "key": "settings.mediapipe.headSmoothing",
-      "value": "Head Smoothing"
-    },
-    {
-      "key": "settings.mediapipe.faceSmoothing",
-      "value": "Face Smoothing"
-    },
-    {
-      "key": "settings.mediapipe.handSmoothing",
-      "value": "Hand Smoothing"
-    },
-    {
-      "key": "settings.mediapipe.fingerSmoothing",
-      "value": "Finger Smoothing"
-    },
-    {
       "key": "settings.mediapipe.chestMotion",
       "value": "Chest Motion"
     },
     {
       "key": "settings.mediapipe.chestMotion.description",
       "value": "How much your torso lean, twist and sway carries into the avatar."
-    },
-    {
-      "key": "settings.mediapipe.elbowRestBias",
-      "value": "Elbow Rest Bias"
-    },
-    {
-      "key": "settings.mediapipe.elbowRestBias.description",
-      "value": "Pulls the elbow toward hanging naturally. The camera guesses elbow depth, so a little bias usually looks better."
     },
     {
       "key": "settings.mediapipe.armHeadAnchor",
@@ -13175,19 +13291,19 @@
       "value": "Show live connection and bandwidth diagnostics."
     },
     {
-      "key": "settings.developer.calibrationCsv",
+      "key": "trackerLinking.calibrationCsv",
       "value": "Dump Calibration CSV"
     },
     {
-      "key": "settings.developer.calibrationCsv.tooltip",
+      "key": "trackerLinking.calibrationCsv.tooltip",
       "value": "Write a CSV of every calibration stage (scales, positions, rotation eulers and offsets) to persistentDataPath/CalibrationDebug on the next avatar calibration. Use to debug flipped/inverted bones."
     },
     {
-      "key": "settings.developer.calibrationDebug",
+      "key": "trackerLinking.calibrationDebug",
       "value": "Calibration Debug Tools"
     },
     {
-      "key": "settings.developer.calibrationDebug.tooltip",
+      "key": "trackerLinking.calibrationDebug.tooltip",
       "value": "Show the calibration report and lock-in guide controls in the Calibration panel."
     },
     {
@@ -13197,10 +13313,6 @@
     {
       "key": "settings.developer.remoteAudioDebug.description",
       "value": "Controls which audio debug sections appear in per-player panels."
-    },
-    {
-      "key": "settings.developer.audioDebug.enable",
-      "value": "Enable Audio Debug"
     },
     {
       "key": "settings.developer.audioDebug.enable.description",
@@ -13245,10 +13357,6 @@
     {
       "key": "settings.developer.remoteAvatarDebug.description",
       "value": "Controls which avatar data-chain debug sections appear in per-player panels."
-    },
-    {
-      "key": "settings.developer.avatarDataDebug.enable",
-      "value": "Enable Avatar Data Debug"
     },
     {
       "key": "settings.developer.avatarDataDebug.enable.description",
@@ -14600,7 +14708,19 @@
     },
     {
       "key": "settings.cilboxPermissions.cap.storage",
-      "value": "Save data on your computer"
+      "value": "Read and change saved data, including your sign-in key"
+    },
+    {
+      "key": "settings.cilboxPermissions.cap.saves",
+      "value": "Keep its own save data on this device"
+    },
+    {
+      "key": "settings.cilboxPermissions.cap.serverSaves",
+      "value": "Keep save data for you on this server"
+    },
+    {
+      "key": "settings.cilboxPermissions.cap.webRequests",
+      "value": "Connect to websites and send them information"
     },
     {
       "key": "settings.cilboxPermissions.cap.input",
@@ -14641,6 +14761,146 @@
     {
       "key": "settings.cilboxPermissions.cap.other",
       "value": "Use other features scripts can't normally use"
+    },
+    {
+      "key": "settings.cilboxPermissions.prompt.moreInfo",
+      "value": "More Info"
+    },
+    {
+      "key": "settings.cilboxPermissions.review.in",
+      "value": "{0}: {1}"
+    },
+    {
+      "key": "settings.cilboxPermissions.review.unplaced",
+      "value": "Also uses: {0}"
+    },
+    {
+      "key": "settings.cilboxPermissions.review.blocked",
+      "value": "Never allowed"
+    },
+    {
+      "key": "settings.cilboxPermissions.review.blocked.why",
+      "value": "It also tries to use things scripts can never use. These stay blocked whatever you choose, so parts of it may not work."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.openWebPages",
+      "value": "Can open websites in your web browser, outside of Basis."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.quit",
+      "value": "Can close Basis at any time without asking."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.appControl",
+      "value": "Can change how Basis itself runs and read details about it, such as where it keeps files on your computer, which can include your user name."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.files",
+      "value": "Can read, create, change or delete files on your computer, not only files that belong to Basis."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.internet",
+      "value": "Can send and receive data from any server without asking you. Any server it reaches sees your IP address and whatever the script sends it."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.programs",
+      "value": "Can start other programs on your computer, and those programs can do anything you can."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.sandboxEscape",
+      "value": "Can reach code that the script sandbox keeps away from scripts, which can get around every other limit on this list."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.microphone",
+      "value": "Can listen to and record your microphone."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.webcam",
+      "value": "Can turn on your webcam and see what it sees."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.scenes",
+      "value": "Can load or unload worlds and scenes, which can move you somewhere else or break the world you are in."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.yourPlayer",
+      "value": "Can take direct control of your own player, such as moving, teleporting or freezing you."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.localMedia",
+      "value": "Can open video and audio files stored on your computer."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.screenshots",
+      "value": "Can save pictures of what you see to your computer."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.mediaUrls",
+      "value": "Can load video, audio or subtitles from any address without asking first. The server it loads from sees your IP address."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.deviceInfo",
+      "value": "Can read details about your computer or headset, such as its hardware, system, user name or a device ID that stays the same between visits."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.background",
+      "value": "Can run work in the background, outside the time limits that normally stop scripts from slowing down or freezing Basis."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.storage",
+      "value": "Can read and change data that Basis and other content save on this computer. That includes the key that proves who you are to servers, so this content could sign in as you somewhere else."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.saves",
+      "value": "Can keep up to 1 MB of its own save data on this device and read it back on later visits. It cannot reach any other files. Other content that uses the same save name can also read and change that data."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.serverSaves",
+      "value": "Can keep a small amount of save data tied to your account on the server you are on (16 KB by default, set by the server) and read it back when you return. Only your own data is reachable, never anyone else's. Other content that uses the same save name can also read and change that data."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.webRequests",
+      "value": "Can download from websites and send data to them, which may include your name and player ID. You are asked again about each website before it is first contacted. https only, never your local network; uploads up to 256 KB, downloads up to 4 MB."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.input",
+      "value": "Can read your keyboard, mouse and controllers directly, even while you type into Basis menus."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.addComponents",
+      "value": "Can add built-in components to objects, including kinds scripts are not normally allowed to create."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.graphics",
+      "value": "Can change your graphics and display settings, such as resolution and quality."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.cameras",
+      "value": "Can control cameras, including your view and what cameras capture."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.physics",
+      "value": "Can change physics for everything around you, such as gravity."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.audio",
+      "value": "Can change how all of Basis sounds, such as the overall volume or audio settings."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.basisInternals",
+      "value": "Can use parts of Basis that scripts are normally kept away from. What that allows depends on the part, so check the names below."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.messages",
+      "value": "Can call functions on other objects by name, including parts of Basis, which skips the checks scripts normally go through."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.invoke",
+      "value": "Can call functions indirectly, which can skip the checks scripts normally go through."
+    },
+    {
+      "key": "settings.cilboxPermissions.why.other",
+      "value": "Uses parts of Unity or .NET that are not on the list of things scripts may use. Check the names below to see what they are."
     },
     {
       "key": "ui.option.on",
@@ -14947,11 +15207,11 @@
       "value": "Developer Options"
     },
     {
-      "key": "settings.developer.alwaysShowCalibration",
+      "key": "trackerLinking.alwaysShowCalibration",
       "value": "Always Show Calibration"
     },
     {
-      "key": "settings.developer.alwaysShowCalibration.tooltip",
+      "key": "trackerLinking.alwaysShowCalibration.tooltip",
       "value": "Keep the calibration menu available even when full body tracking is off."
     },
     {
@@ -15091,14 +15351,6 @@
       "value": "Max Dampening"
     },
     {
-      "key": "settings.remoteAudio.bufferedFrames",
-      "value": "Buffered Frames Target"
-    },
-    {
-      "key": "settings.remoteAudio.clipBuffer",
-      "value": "Playback Clip Buffer"
-    },
-    {
       "key": "settings.remoteAudio.minDistance",
       "value": "Min Distance"
     },
@@ -15149,10 +15401,6 @@
     {
       "key": "settings.remoteAudio.transmissionSurfaces",
       "value": "Transmission Surfaces"
-    },
-    {
-      "key": "settings.remoteAudio.lipSyncSlots",
-      "value": "OpenLipSync Max Slots"
     },
     {
       "key": "settings.bodyTracking.avatarHeightScale",
@@ -16023,10 +16271,6 @@
     {
       "key": "settings.perm.title.select.user.description",
       "value": "Fill this user's UUID into the admin fields below."
-    },
-    {
-      "key": "settings.ra.title.voiceBuffer",
-      "value": "Voice Buffer"
     },
     {
       "key": "settings.microphone.noiseGate.auto",
@@ -18113,18 +18357,6 @@
       "value": "Unban player?"
     },
     {
-      "key": "settings.remoteAudio.bufferedFrames.description",
-      "value": "Each frame is 20 ms. 1 = ~20 ms (default, low latency, more dropouts).\n5 = ~100 ms. 15 = ~300 ms (max resilience)."
-    },
-    {
-      "key": "settings.remoteAudio.clipBuffer.description",
-      "value": "Multiplier on the per-player AudioClip length used by Unity's AudioSource.\nLower = tighter coupling to the decoded queue (less latency, more sensitive\nto underruns). Default: 2. Live audio sources reload in place when changed."
-    },
-    {
-      "key": "settings.remoteAudio.lipSyncSlots.description",
-      "value": "Number of concurrent OpenLipSync (neural viseme) instances.\nHigher = better lip sync on more players, but more CPU.\nDefault: 30. Players beyond this get no visemes until a slot frees up."
-    },
-    {
       "key": "settings.slimevr.fullReset",
       "value": "Full Reset"
     },
@@ -18442,6 +18674,10 @@
     },
     {
       "key": "mirror.status",
+      "value": "Mirror"
+    },
+    {
+      "key": "mirror.selector",
       "value": "Mirror"
     },
     {
@@ -19189,6 +19425,10 @@
       "value": "Name"
     },
     {
+      "key": "library.sortMode",
+      "value": "Sort By"
+    },
+    {
       "key": "library.sort.dateOldestToNewest",
       "value": "Oldest First"
     },
@@ -19199,6 +19439,10 @@
     {
       "key": "library.filter.all",
       "value": "All"
+    },
+    {
+      "key": "library.filterMode",
+      "value": "Filter"
     },
     {
       "key": "library.filter.embedded",
@@ -20605,11 +20849,11 @@
       "value": "Your avatar's head shifts to follow your real head movement."
     },
     {
-      "key": "settings.mediapipe.armTrackingExperimental",
-      "value": "Arm Tracking (experimental)"
+      "key": "settings.mediapipe.armTracking",
+      "value": "Arm Tracking"
     },
     {
-      "key": "settings.mediapipe.armTrackingExperimental.description",
+      "key": "settings.mediapipe.armTracking.description",
       "value": "Move your avatar's arms to match your real arms, retargeted from the pose skeleton (turns on the pose model; extra CPU)."
     },
     {
@@ -20627,14 +20871,6 @@
     {
       "key": "settings.mediapipe.mirrorCamera.description",
       "value": "Flip the camera horizontally (selfie view)."
-    },
-    {
-      "key": "settings.mediapipe.swapHands",
-      "value": "Swap Hands"
-    },
-    {
-      "key": "settings.mediapipe.swapHands.description",
-      "value": "Fix left/right hands if they are reversed."
     },
     {
       "key": "settings.mediapipe.diagnostics.notRunning",
@@ -21369,6 +21605,90 @@
       "value": "Folder"
     },
     {
+      "key": "content.share.type.setting",
+      "value": "Setting"
+    },
+    {
+      "key": "library.shareable.setting",
+      "value": "Shared Setting"
+    },
+    {
+      "key": "content.share.setting.offer.title",
+      "value": "Share Setting"
+    },
+    {
+      "key": "content.share.setting.offer.body",
+      "value": "Share where to find {0}, or what you have it set to? You choose where to place it next."
+    },
+    {
+      "key": "content.share.setting.location",
+      "value": "Location"
+    },
+    {
+      "key": "content.share.setting.value",
+      "value": "My Value"
+    },
+    {
+      "key": "content.share.setting.where",
+      "value": "Where"
+    },
+    {
+      "key": "content.share.setting.yourValue",
+      "value": "Your value"
+    },
+    {
+      "key": "content.share.setting.theirValue",
+      "value": "Their value"
+    },
+    {
+      "key": "content.share.setting.sharedValue",
+      "value": "Shared value"
+    },
+    {
+      "key": "content.share.setting.show",
+      "value": "Show Setting"
+    },
+    {
+      "key": "content.share.setting.location.question",
+      "value": "Open this setting in your menu?"
+    },
+    {
+      "key": "content.share.setting.value.question",
+      "value": "Open this setting in your menu? You can choose to use their value there."
+    },
+    {
+      "key": "content.share.setting.unreadable",
+      "value": "This setting could not be read. It may have been shared from a newer version of Basis."
+    },
+    {
+      "key": "content.share.setting.missing.title",
+      "value": "Setting Not Found"
+    },
+    {
+      "key": "content.share.setting.missing",
+      "value": "{0} could not be found here. It may be about a player or item that isn't here, on a panel or tab you can't see right now, only on another device, or from a different version of Basis."
+    },
+    {
+      "key": "content.share.setting.apply.body",
+      "value": "Use the shared value for this setting?"
+    },
+    {
+      "key": "content.share.setting.apply",
+      "value": "Apply"
+    },
+    {
+      "key": "content.share.setting.value.same",
+      "value": "You already have this setting set to the shared value."
+    },
+    {
+      "key": "content.share.setting.value.unusable",
+      "value": "The shared value can't be used here. Your version of this setting may have different options."
+    },
+    {
+      "key": "content.share.setting.value.locked",
+      "value": "This setting can't be changed right now."
+    },
+    {
       "key": "content.share.link.open.question",
       "value": "Do you want to open this link in your browser?"
     },
@@ -21491,6 +21811,18 @@
     {
       "key": "externalLinks.prompt.site",
       "value": "Website"
+    },
+    {
+      "key": "webRequests.prompt.title",
+      "value": "Let this content use a website?"
+    },
+    {
+      "key": "webRequests.prompt.body",
+      "value": "\"{0}\" ({1}) wants to connect to the site below. It could download from it and send it information about you, including your name and player ID. Allow it only if you trust both. This lasts until you leave."
+    },
+    {
+      "key": "webRequests.prompt.allow",
+      "value": "Allow"
     },
     {
       "key": "externalLinks.prompt.link",

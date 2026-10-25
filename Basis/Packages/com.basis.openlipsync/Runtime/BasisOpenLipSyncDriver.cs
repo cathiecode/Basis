@@ -14,13 +14,11 @@ public static partial class BasisOpenLipSyncDriver
     /// <summary>
     /// When true, <see cref="MaxSlots"/> is enforced as a hard cap.
     /// When false, slot count is unlimited (bounded only by players in viseme range).
-    /// Controlled by the settings toggle "Limit OpenLipSync Slots".
     /// </summary>
     public static bool UseSlotLimit = false;
 
     /// <summary>
     /// Maximum concurrent OpenLipSync contexts (only enforced when <see cref="UseSlotLimit"/> is true).
-    /// Controlled by the settings slider "OpenLipSync Max Slots".
     /// </summary>
     public static int MaxSlots = 30;
 
@@ -215,6 +213,33 @@ public static partial class BasisOpenLipSyncDriver
         {
             var backend = _backend;
             return !_initialized || backend == null ? Result.Unknown : backend.ProcessFrameFloat(contextHandle, new ReadOnlySpan<float>(audioData, 0, sampleCount), stereo: false, ref frame);
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _inferenceInFlight);
+        }
+    }
+
+    public static bool DefersResults
+    {
+        get
+        {
+            var backend = _backend;
+            return ProcessFrameOverride == null && backend != null && backend.DefersResults;
+        }
+    }
+
+    public static void EnterInference() => Interlocked.Increment(ref _inferenceInFlight);
+
+    public static void ExitInference() => Interlocked.Decrement(ref _inferenceInFlight);
+
+    public static bool Flush()
+    {
+        Interlocked.Increment(ref _inferenceInFlight);
+        try
+        {
+            var backend = _backend;
+            return _initialized && backend != null && backend.Flush();
         }
         finally
         {
