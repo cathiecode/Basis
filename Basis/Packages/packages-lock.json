@@ -311,6 +311,13 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "com.basis.transport.websocket": {
+      "version": "https://github.com/dooly123/Basis-TCP-Transport-package.git#main",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "62a4468432eb82c78ac744a7e78fca4bb91f7c8a"
+    },
     "com.basis.vehicles": {
       "version": "file:com.basis.vehicles",
       "depth": 0,

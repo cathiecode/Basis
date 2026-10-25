@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.basis.transport.websocket": "https://github.com/dooly123/Basis-TCP-Transport-package.git#main",
     "com.github.homuler.mediapipe": "file:com.github.homuler.mediapipe-0.16.3.tgz",
     "com.llealloo.audiolink": "https://github.com/llealloo/audiolink.git?path=Packages/com.llealloo.audiolink#3.1.2",
     "com.unity.2d.sprite": "1.0.0",
